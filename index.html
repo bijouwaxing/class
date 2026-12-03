@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4V8zeJ3middwhbs9wx3LtqP/2R6THJfziv10IinjCNA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비쥬왁싱 수강 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<style>
+/* 레퍼런스 20곳에서 뽑은 원칙 (2026-12-03)
+   1 첫 화면은 사진이 주인공. 글은 짧게 (이솝·설화수·코스·마뗑킴)
+   2 내용을 카드 상자에 가두지 않음. 여백과 가는 선으로만 나눔 (셀린느·누데이크·에르메스)
+   3 포인트색은 한두 곳에만 (탬버린즈·메종키츠네·아더에러) → 핑크는 로고 W, 현재 메뉴, 수강 신청 버튼만
+   4 글씨 크기 단계는 적게, 차이는 크게 / 글자 간격은 한 값으로 통일
+   5 사진은 격자로 크게 (셀린느), 길이 둘이면 반반 (코스)
+   여백: 8 16 24 32 48 96(모바일 64) 만 사용 */
+:root{color-scheme:light;--bg:#FFFFFF;--gray:#F6F6F8;--ink:#1F2024;--sub:#6A6B72;--char:#2E2E33;--pink:#E2328C;--line:#E3E3E8;
+ --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--sec:96px;--gut:40px;--top:72px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top)}
+body{margin:0;padding-bottom:72px;background:var(--bg);color:var(--ink);font:300 16px/1.75 'Noto Sans KR',sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.sec{padding:var(--sec) 0}
+.sec.g{background:var(--gray)}
+h1,h2,h3,.name,.big{font-family:'Noto Serif KR',serif;font-weight:500;margin:0;line-height:1.4}
+h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.35;letter-spacing:-.03em}
+h2 .num{display:inline-block;margin-right:4px;font:300 1.9em/0.8 Montserrat,sans-serif;color:var(--pink);vertical-align:-.08em;letter-spacing:0;opacity:0;transform:translateY(.3em);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ttl.on h2 .num{opacity:1;transform:none}
+.sns{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.sns a{display:inline-flex;align-items:center;gap:var(--s1);height:44px;padding:0 var(--s3);border:1px solid var(--ink);border-radius:4px;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}
+.sns a:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.team{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center;margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line)}
+.team figure{background:#141313;border-radius:4px;overflow:hidden}
+.team h3{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px)}
+.tsub{margin:var(--s1) 0 0;color:var(--sub)}
+.tpt{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--ink)}
+.tpt li{padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.tpt b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
+
+/* 4가지 이유: 칸마다 그림처럼 보이는 요소 */
+.addon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin:var(--s3) 0 0}
+.addon .base{padding:var(--s1) var(--s2);border-radius:4px;background:var(--ink);color:#fff;font-size:15px}
+.addon .pl{color:var(--pink);font:400 24px/1 Montserrat,sans-serif}
+.addon .t{padding:var(--s1) var(--s2);border:1px solid var(--pink);border-radius:4px;background:#fff;color:var(--pink);font-size:15px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.w.on .addon .t{opacity:1;transform:none}
+.w.on .addon .t:nth-of-type(3){transition-delay:.15s}.w.on .addon .t:nth-of-type(4){transition-delay:.3s}.w.on .addon .t:nth-of-type(5){transition-delay:.45s}.w.on .addon .t:nth-of-type(6){transition-delay:.6s}
+.note{font-size:14px!important}
+.flowx{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s2)}
+.flowx span{padding:var(--s1) var(--s2);border-radius:4px;background:#fff;font-size:15px;font-weight:500}
+.flowx span.pk{background:var(--pink);color:#fff}
+.flowx i{width:16px;height:1px;background:var(--ink)}
+.chk{list-style:none;margin:var(--s2) 0 0;padding:0}
+.chk li{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) 0;font-size:16px;font-weight:500}
+.chk li:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff center/14px no-repeat;transition:background-color .3s,border-color .3s}
+.w.on .chk li:before{border-color:var(--pink);background-color:var(--pink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.w.on .chk li:nth-child(2):before{transition-delay:.2s}.w.on .chk li:nth-child(3):before{transition-delay:.4s}.w.on .chk li:nth-child(4):before{transition-delay:.6s}.w.on .chk li:nth-child(5):before{transition-delay:.8s}
+.open{display:inline-block;margin-top:var(--s2);padding:var(--s1) var(--s3);border-radius:4px;background:var(--ink);color:#fff;font:400 15px Montserrat,sans-serif;letter-spacing:.2em;opacity:0;transition:opacity .5s 1.1s}
+.w.on .open{opacity:1}
+.after{margin:var(--s2) 0 0!important;font-size:16px!important;font-weight:500;color:var(--pink)!important}
+.tl{margin:var(--s3) 0 var(--s2)}
+.tl .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.tl .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ink) 0 70%,var(--pink) 70%);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.w.on .tl .bar span{width:100%}
+.tl ol{list-style:none;margin:var(--s1) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);font-size:15px;font-weight:500}
+.tl li.pk{color:var(--pink);text-align:right}
+.tl li:nth-child(2){text-align:center}.tl li:nth-child(3){text-align:center}
+
+.win{margin:var(--s2) 0;padding:var(--s3);border-left:3px solid var(--pink);background:#fff}
+.win small{display:block;font-size:14px;color:var(--sub)}
+.win b{display:block;margin-top:4px;font-size:clamp(30px,3vw,40px);font-weight:700;line-height:1.2;color:var(--pink);letter-spacing:-.03em}
+.hit{margin-bottom:var(--s5);padding-bottom:var(--s5);border-bottom:1px solid rgba(255,255,255,.14)}
+.hk2{margin:0;font-size:18px;color:#C4C4CC}
+.big1{margin:var(--s1) 0 0;font-size:clamp(56px,9vw,120px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.big1 b{font-weight:700;color:var(--pink)}
+.kw{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.kw li{padding:var(--s1) var(--s2);border:1px solid rgba(255,255,255,.3);border-radius:4px;font-size:15px}
+.kw li{transition:background-color .3s,border-color .3s}
+.kw li.hit1{background:var(--pink);border-color:var(--pink)}
+.kw li.hit1:after{color:#fff}
+.kw li:after{content:"1위";margin-left:var(--s1);color:var(--pink);font-weight:700}
+
+.sbox{display:flex;align-items:center;gap:var(--s1);height:52px;margin-top:var(--s2);padding:0 6px 0 var(--s2);border:2px solid var(--ink);border-radius:999px;background:#fff;max-width:420px}
+.sbox .q{font-size:16px;font-weight:400;color:var(--ink);white-space:nowrap}
+.sbox .cur{width:1px;height:20px;background:var(--ink);animation:blink 1s steps(1) infinite}
+.sbox .sb{margin-left:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+.sbox2{margin:var(--s2) 0 var(--s2);border-color:#fff}
+
+.plus{display:inline-grid;place-items:center;width:1.1em;height:1.1em;margin-left:3px;border-radius:50%;background:var(--pink);color:#fff;font:400 .95em/1 Montserrat,sans-serif;vertical-align:.3em}
+h3{font-size:22px}
+.ttl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
+.ttl p{margin:0;color:var(--sub);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 var(--s4);border:1px solid var(--ink);border-radius:4px;font-size:16px;font-weight:400}
+.btn.f{background:var(--ink);color:#fff}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.dash{list-style:none;margin:0;padding:0}
+.dash li{position:relative;padding:4px 0 4px var(--s3);font-size:15px}
+.dash li:before{content:"";position:absolute;left:0;top:17px;width:10px;height:1px;background:var(--ink)}
+
+/* 상단 메뉴 */
+.top{position:fixed;inset:0 0 auto;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:var(--top)}
+.logo{font:300 17px Montserrat,sans-serif;letter-spacing:.3em;white-space:nowrap}.logo b{font-weight:300;color:var(--pink)}
+.gnb{display:flex;gap:34px;font-size:15px;font-weight:400}
+.gnb a{position:relative;padding:var(--s1) 0;white-space:nowrap}
+.gnb a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .25s}
+.gnb a.kick{color:var(--pink)}.gnb a.cur:after{transform:scaleX(1)}
+.top .ask{height:40px;display:inline-flex;align-items:center;padding:0 var(--s3);border:1px solid var(--ink);border-radius:4px;font-size:14px;font-weight:400;white-space:nowrap}
+
+/* 첫 화면: 시술 사진 위에 큰 문구 */
+.hero{position:relative;min-height:calc(100vh - 72px);padding-top:var(--top);display:flex;align-items:center;overflow:hidden;color:#fff;background:#1f1d1c}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:kb 14s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,18,.82) 0%,rgba(20,18,18,.55) 45%,rgba(20,18,18,.1) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:var(--s5);padding-bottom:var(--s5)}
+.who{margin:0 0 var(--s3);font-size:15px;color:rgba(255,255,255,.75)}
+.who b{font-weight:500;color:#fff}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.25}
+.hero h1 span{display:block;white-space:nowrap}
+.sub2{margin:var(--s4) 0 0;font-size:clamp(17px,1.6vw,21px);color:rgba(255,255,255,.85)}
+.band{display:inline-block;margin:var(--s3) 0 0;padding:var(--s1) var(--s2);border:1px solid rgba(255,255,255,.6);border-radius:4px;font-size:16px;font-weight:500}
+.cta2{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s5)}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.f{background:#fff;color:var(--ink)}
+.hero .ld{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ld:nth-child(2){animation-delay:.15s}.hero .ld:nth-child(3){animation-delay:.3s}.hero .ld:nth-child(4){animation-delay:.45s}.hero .ld:nth-child(5){animation-delay:.6s}.hero .ld:nth-child(6){animation-delay:.75s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.scroll{position:absolute;left:50%;bottom:var(--s3);z-index:1;width:1px;height:48px;background:rgba(255,255,255,.3);overflow:hidden}
+.scroll:after{content:"";position:absolute;left:0;top:-48px;width:1px;height:48px;background:#fff;animation:drip 2s infinite}
+@keyframes drip{to{top:48px}}
+.cls .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cls article:hover .ph img{transform:scale(1.05)}
+.info strong .n{font-variant-numeric:tabular-nums}
+
+/* 경력 줄 */
+.info{border-bottom:1px solid var(--line)}
+.info .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.info .grid>div{padding:var(--s4) var(--s3);border-left:1px solid var(--line)}
+.info .grid>div:first-child{border-left:0;padding-left:0}
+.info .k{display:block;margin-bottom:var(--s1);font-size:13px;color:var(--sub)}
+.info strong{display:block;font-size:18px;font-weight:500;line-height:1.5}
+.info p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+
+/* 돈이 되는 이유: 상자 없이 2x2 */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s5)}
+.why article{padding-top:var(--s3);border-top:1px solid var(--ink)}
+.why p{margin:var(--s2) 0 var(--s2);color:var(--sub);font-size:15px}
+
+/* 소개 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.name{font-size:32px}
+.role{margin:var(--s1) 0 0;color:var(--sub)}
+.cred{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--ink)}
+.cred li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.cred b{font:300 28px/1 Montserrat,sans-serif;white-space:nowrap}
+.cred span{font-size:15px}
+.phil{margin:var(--s4) 0 0;font-family:'Noto Serif KR',serif;font-size:19px;line-height:1.75}
+.phil+.phil{margin-top:var(--s2);font-family:'Noto Sans KR',sans-serif;font-size:15px;color:var(--sub)}
+figure{margin:0}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:var(--s2);align-items:end}.duo figcaption{grid-column:1/-1}
+figcaption{margin-top:var(--s2);font-size:14px;color:var(--sub)}
+
+/* 클래스: 사진 격자 + 아래 글 (상자 없음) */
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3)}
+.cls .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e9ed}
+.cls .ph img{width:100%;height:100%;object-fit:cover}
+.cls h3{margin-top:var(--s3)}
+.cls .sub{margin:var(--s1) 0 0;color:var(--sub);font-size:15px}
+.cls details{margin-top:var(--s3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cls summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;font-size:15px;font-weight:400}
+.cls summary::-webkit-details-marker{display:none}
+.cls summary:after{content:"+";font:300 22px/1 Montserrat}
+.cls details[open] summary:after{content:"−"}
+.cls details .dash{padding-bottom:var(--s2)}
+.cls .go{display:flex;align-items:center;justify-content:center;height:44px;margin-top:var(--s3);border:1px solid var(--ink);border-radius:4px;font-size:15px;font-weight:400;transition:background-color .2s,color .2s}
+.cls .go:hover{background:var(--ink);color:#fff}
+
+/* 블로그 6주 챌린지 */
+.blog{background:var(--char);color:#fff}
+.blog .ttl p{color:#C4C4CC}
+.bl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.bl .proof figcaption{color:#C4C4CC}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.3)}
+.steps li{display:grid;grid-template-columns:var(--s5) minmax(0,1fr);gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid rgba(255,255,255,.14);counter-increment:s}
+.steps li:before{content:counter(s);font:300 24px/1.3 Montserrat,sans-serif}
+.steps b{display:block;font-weight:500;font-size:17px}
+.steps span{font-size:14px;color:#C4C4CC}
+.out{margin:var(--s4) 0 0;font-size:15px;color:#C4C4CC}
+.out b{color:#fff;font-weight:500}
+.cbtn{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding:var(--s2) var(--s3);border-radius:4px;background:var(--pink);color:#fff;transition:background-color .2s}
+.cbtn span{font-size:14px;opacity:.85}
+.cbtn b{font-size:18px;font-weight:700}
+.cbtn:hover{background:#c92479}
+
+/* 창업 지원 */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:f;border-top:1px solid var(--ink)}
+.flow li{padding:var(--s3) var(--s3) 0 0;counter-increment:f}
+.flow li:before{content:counter(f);display:block;margin-bottom:var(--s2);font:300 24px/1 Montserrat,sans-serif}
+.flow b{display:block;font-size:17px;font-weight:500}
+.flow p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.care{margin-top:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+.care h3{margin-bottom:var(--s2);font-size:20px}
+
+/* FAQ */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0;font-family:'Noto Serif KR',serif;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;font:300 24px/1 Montserrat}
+.faq details[open] summary:after{content:"−"}
+.faq .a{padding:0 0 var(--s3);max-width:720px;color:var(--sub);font-size:15px}
+.faq .a p{margin:0 0 var(--s1)}
+.faq ol{margin:0 0 var(--s2);padding-left:20px}.faq ol li{padding:4px 0;color:var(--ink)}
+
+/* 마지막 */
+.apply .big{max-width:760px;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.3;letter-spacing:-.03em}
+.apply .nr{margin:var(--s3) 0 0;color:var(--sub)}
+.apply .ab{display:inline-flex;align-items:center;justify-content:center;width:280px;height:56px;margin-top:var(--s5);border:1px solid var(--ink);border-radius:4px;font-size:17px;font-weight:500;transition:background-color .2s,border-color .2s,color .2s}
+.apply .ab:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;font-size:13px;color:var(--sub)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+
+/* 하단 고정 수강신청 바: 상단 수강 상담 버튼과 같은 모양 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:72px}
+.dock p{margin:0;font-size:14px;color:var(--sub)}
+.dock p b{font-weight:500;color:var(--ink)}
+.dock .go2{display:inline-flex;align-items:center;height:44px;padding:0 var(--s4);border-radius:4px;background:var(--pink);color:#fff;font-size:15px;font-weight:400;white-space:nowrap}
+
+@media(max-width:1000px){.gnb{gap:24px}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s4)}}
+@media(max-width:900px){
+ :root{--sec:64px;--gut:20px;--top:104px}
+ body{padding-bottom:68px}
+ .top .in{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
+ .gnb{width:100%;order:3;display:flex;justify-content:space-between;gap:var(--s2);font-size:14px;border-top:1px solid var(--line);padding:4px 0}
+ .hero{min-height:calc(100svh - 68px);align-items:flex-end}
+ .hero .bgimg{object-position:62% 40%}
+ .hero:after{background:linear-gradient(0deg,rgba(20,18,18,.88) 0%,rgba(20,18,18,.5) 55%,rgba(20,18,18,.15) 100%)}
+ .hero h1 span{white-space:normal}
+ .duo{grid-template-columns:1fr 1fr}
+ .scroll{display:none}
+ .ttl,.two,.bl,.care,.team{grid-template-columns:1fr;gap:var(--s2)}
+ .two,.bl,.care,.team{gap:var(--s5)}
+ .info .grid{grid-template-columns:1fr 1fr}
+ .info .grid>div{padding:var(--s3) var(--s2)}
+ .info .grid>div:nth-child(odd){border-left:0;padding-left:0}
+ .info .grid>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .why,.cls{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;row-gap:0}.flow li{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+ .cta2 .btn{flex:1 1 100%}
+ .dock .in{height:68px}.dock p{display:none}.dock .go2{flex:1;justify-content:center;height:48px}
+}
+@media(max-width:380px){.gnb{font-size:13px;gap:var(--s1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hero .ld{opacity:1;transform:none}h2 .num{opacity:1;transform:none}.addon .t,.open{opacity:1;transform:none}.tl .bar span{width:100%}}
+/* 담다랩 시안 경고 띠 */
+.notice{position:fixed;inset:0 0 auto;z-index:10;height:32px;display:flex;align-items:center;justify-content:center;padding:0 var(--s2);background:#1F2024;color:#fff;font-size:12px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.notice b{font-weight:500;color:#F26AAE;margin-right:6px}
+.notice .lg{display:inline}.notice .sm{display:none}
+.top{top:0!important}
+html{scroll-padding-top:var(--top)}
+.hero{padding-top:var(--top)!important}
+@media(max-width:900px){.notice .lg{display:none}.notice .sm{display:inline}}
+.biz{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:12px;color:var(--sub);width:100%}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap in">
+<a class="logo" href="#" aria-label="BIJOU WAXING">BIJOU <b>W</b>AXING</a>
+<nav class="gnb" aria-label="주 메뉴"><a href="#teacher">소개</a><a href="#class">클래스</a><a href="#blog" class="kick">블로그 챌린지</a><a href="#after">창업 지원</a><a href="#faq">FAQ</a></nav>
+<a class="ask" href="#apply">수강 상담</a>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img class="bgimg" src="hero.jpg" alt="비쥬왁싱 뒷목 헤어라인 왁싱 디자인 관리 장면">
+<div class="wrap">
+<p class="who ld"><b>김포 비쥬왁싱 대표원장 조은아</b>&nbsp;&nbsp;KLEAD 소속 교육강사</p>
+<h1 class="ld"><span>배운 기술이</span><span>내 샵 매출로 이어지게</span></h1>
+<p class="sub2 ld">‘왜 이런 결과가 나오는지’ 이해하는 왁싱 클래스</p>
+<p class="band ld">비쥬왁싱은 전문교육, 창업까지 한번에</p>
+</div>
+<span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="info" aria-label="대표원장 경력">
+<div class="wrap grid">
+<div><span class="k">임산부</span><strong>연 <span class="n" id="cnt2">0</span>명+ 선택</strong><p>보건복지부 승인 임산부왁싱 수료</p></div>
+<div><span class="k">디자인</span><strong>0.1mm 골격 분석</strong><p>맞춤 눈썹 교정</p></div>
+<div><span class="k">숙련도</span><strong>통증 최소화</strong><p>피부 컨디션 극대화 테크닉</p></div>
+<div><span class="k">교육</span><strong>KLEAD 소속강사</strong><p>실전 마스터 클래스</p></div>
+</div>
+</section>
+
+<section class="sec g" id="why">
+<div class="wrap">
+<div class="ttl"><h2>매출로 이어지는<br><span class="num">4</span>가지 이유</h2><p>기술을 배우는 하루가, 새로운 매출의 시작이 됩니다.</p></div>
+<div class="why">
+<article class="w"><h3>지금 하는 관리에 메뉴 1개<span class="plus" aria-label="더하기">+</span></h3><p>피부관리, 속눈썹, 반영구 샵이라면 페이스왁싱은 기존 고객에게 바로 제안할 수 있는 추가 메뉴입니다.</p><div class="addon" aria-label="기존 관리에 인중, 헤어라인, 이마, 구레나룻 페이스왁싱 메뉴 추가"><span class="base">지금 하는 관리</span><span class="pl">+</span><span class="t">인중</span><span class="t">헤어라인</span><span class="t">이마</span><span class="t">구레나룻</span></div><p class="note">기존 고객에게 바로 제안하고, 재방문 주기까지 만들어집니다.</p></article>
+<article class="w"><h3>고객이 검색해서 찾아오는 샵</h3><div class="sbox" aria-hidden="true"><span class="q" id="typed"></span><span class="cur"></span><span class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div><p>고객은 필요한 순간 네이버에서 먼저 검색합니다.</p><p class="win"><small>블로그 챌린지 1기 원장님들 실제 검색 결과</small><b>1페이지 1위</b></p><div class="flowx"><span>검색 노출 UP</span><i></i><span>신규 고객 유입</span><i></i><span class="pk">꾸준한 매출 연결</span></div></article>
+<article class="w"><h3>메뉴 구성과 가격, 오픈 준비까지</h3><p>시술 방법만 배우고 끝나지 않습니다. 실제 창업에 필요한 과정까지 함께 준비합니다.</p><ul class="chk"><li>메뉴 구성</li><li>합리적인 가격 설정</li><li>제품 선정</li><li>매장 오픈 준비</li></ul><span class="open">OPEN</span><p class="after">+ 창업 후 고객 유입 마케팅과 운영 노하우</p></article>
+<article class="w"><h3>창업 후에도 함께</h3><p>배우는 순간보다 중요한 건, 배운 이후입니다.</p><div class="tl"><div class="bar"><span></span></div><ol><li>수강</li><li>수료</li><li>창업</li><li class="pk">그 후에도</li></ol></div><div class="flowx"><span>책임제 수강</span><span>무제한 수강</span><span>실전 피드백</span></div></article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="teacher">
+<div class="wrap">
+<div class="ttl"><h2>소개</h2></div>
+<div class="two">
+<figure><img src="profile.jpg" alt="비쥬왁싱 대표원장 조은아 프로필 사진"></figure>
+<div>
+<p class="name">조은아</p>
+<p class="role">김포 비쥬왁싱 대표원장, KLEAD 뷰티 마스터리 아카데미 교육강사</p>
+<ul class="cred">
+<li><b><span id="cnt">0</span>+</b><span>연 300명+ 임산부 고객 선택<br>보건복지부 승인 임산부왁싱 수료</span></li>
+<li><b>26th</b><span>IBAC 국제 바디아트 대회<br>왁싱 총괄 심사감독관장</span></li>
+<li><b>KLEAD</b><span>소속 교육강사<br>실전 마스터 클래스</span></li>
+</ul>
+<p class="phil">왁싱은 기술만 배우는 게 아니라<br>고객의 피부를 이해하고, 상담부터 결과까지<br>‘신뢰’를 만드는 일이라고 생각합니다.</p>
+<p class="phil">저는 수강생에게 단순히 ‘이렇게 하세요’라고 알려주는 교육보다,<br>왜 이렇게 해야 하는지 스스로 판단할 수 있는 기술을<br>가르치는 것에 집중합니다.</p>
+<div class="sns">
+<a href="https://www.instagram.com/bijou._.waxing/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>인스타그램 구경하기</a>
+<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EA%B9%80%ED%8F%AC%20%EB%B9%84%EC%A5%AC%EC%99%81%EC%8B%B1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>블로그 구경하기</a>
+</div>
+</div>
+</div>
+<div class="team">
+<figure><img src="team.jpg" alt="KLEAD 클리드 왁싱 전문 강사진"></figure>
+<div>
+<h3>KLEAD 클리드 왁싱 전문 강사진</h3>
+<p class="tsub">이론을 넘어서, 결과로 증명되는 교육</p>
+<ul class="tpt"><li><b>전문적인 커리큘럼</b>이론부터 실전까지 체계적인 교육</li><li><b>검증된 교육 시스템</b>실무 중심의 단계별 학습</li><li><b>현장 경험 기반 강의</b>수많은 교육과 실전 노하우 전수</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec g" id="class">
+<div class="wrap">
+<div class="ttl"><h2>클래스</h2><p>피부교육, 창업, 실무, 마케팅까지.<br>현장에서 바로 적용할 수 있는 실전 중심 교육입니다.</p></div>
+<div class="cls">
+<article>
+<div class="ph"><img src="brow-ba.jpg" alt="눈썹 왁싱 전후"></div>
+<h3>왁싱 전문교육 · 창업</h3>
+<p class="sub">단순히 시술 방법만 배우는 교육이 아닌,<br>실제 창업에 필요한 과정까지 함께 준비합니다.</p>
+<details><summary>커리큘럼 보기</summary><ul class="dash"><li>부위별 전문 왁싱 테크닉 및 실전 모델 실습</li><li>피부 이해와 고객 상담 및 사후관리</li><li>메뉴 구성과 합리적인 가격 설정</li><li>제품 선정 및 매장 오픈 준비</li><li>창업 후 고객 유입을 위한 마케팅과 운영 노하우</li></ul></details>
+<a class="go" href="#apply">이 클래스 상담 받기</a>
+</article>
+<article>
+<div class="ph"><img src="hair.jpg" alt="헤어라인 페이스왁싱 전후"></div>
+<h3>페이스왁싱 원데이</h3>
+<p class="sub">헤어라인 + 이마 + 눈썹.<br>뷰티샵의 추가 매출 아이템이 되는 하루.</p>
+<details><summary>커리큘럼 보기</summary><ul class="dash"><li>피부 표현이 들뜨는 이유</li><li>헤어라인 정리만으로 달라지는 인상</li><li>피부 타입별 제품 선택, 부위별 텐션과 각도</li><li>고객 만족도를 높이는 디테일 포인트</li><li>현장에서 바로 적용 가능한 상담법까지</li></ul></details>
+<a class="go" href="#apply">이 클래스 상담 받기</a>
+</article>
+<article>
+<div class="ph"><img src="exceed.jpg" alt="엑시드닝 관리 전, 관리 중, 관리 후 피부결"></div>
+<h3>엑시드닝 원데이</h3>
+<p class="sub">1가지 시술에 머무르지 않고,<br>매출의 가능성을 넓히는 선택.</p>
+<details><summary>커리큘럼 보기</summary><ul class="dash"><li>피부 표면과 피부결 관리</li><li>각질과 노폐물 정돈</li><li>매끄럽고 정돈된 피부 표현</li><li>개인별 피부 상태를 고려한 맞춤 관리</li></ul></details>
+<a class="go" href="#apply">이 클래스 상담 받기</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec blog" id="blog">
+<div class="wrap">
+<div class="ttl"><h2>블로그 6주 챌린지</h2><p>인스타그램만으로 고객을 기다리고 있나요?<br>고객은 필요한 순간 네이버에서 먼저 검색합니다.</p></div>
+<div class="hit">
+<p class="hk2">1기 원장님들, 실제 네이버 검색</p><div class="sbox sbox2" aria-hidden="true"><span class="q" id="typed2"></span><span class="cur"></span><span class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+<p class="big1"><b>1</b>페이지 <b>1</b>위</p>
+<ul class="kw"><li>진주임산부왁싱</li><li>성동구임산부왁싱</li><li>엑시드닝</li><li>뒷목 왁싱 모낭염</li><li>용인 임산부왁싱</li><li>김포임산부초기왁싱</li></ul>
+</div>
+<div class="bl">
+<figure class="proof"><img src="blog1st.jpg" alt="블로그 챌린지 1기 원장님들의 네이버 검색 1페이지 1위 노출 사례"><figcaption>1기 원장님들의 실제 검색 결과, 1페이지 1위</figcaption></figure>
+<div>
+<ol class="steps">
+<li><div><b>블로그 기본 세팅</b><span>블로그가 처음이어도 가능</span></div></li>
+<li><div><b>검색 키워드 이해와 활용</b><span>내 샵이 검색되는 단어 잡기</span></div></li>
+<li><div><b>주 2~3회 실전 포스팅 미션</b><span>6주 동안 직접 실행</span></div></li>
+<li><div><b>작성한 글 1:1 피드백</b><span>혼자 쓰고 끝내지 않는 구조</span></div></li>
+<li><div><b>수정, 보완과 노출 개선 가이드</b><span>점검받고, 개선해 나가는 과정</span></div></li>
+</ol>
+<p class="out"><b>결과</b>&nbsp;&nbsp;검색 노출 UP, 신규 고객 유입, 꾸준한 매출 연결</p>
+<a class="cbtn" href="#apply"><span>블로그 6주 챌린지</span><b>참여 문의하기</b></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="after">
+<div class="wrap">
+<div class="ttl"><h2>창업 지원</h2><p>수료증을 받는 것으로 끝나는 교육이 아닙니다.<br>창업 후에도 이어지는 과정까지 안내합니다.</p></div>
+<ol class="flow">
+<li><b>수강 상담</b><p>지금 상황과 목표 확인</p></li>
+<li><b>클래스 선택</b><p>왁싱 전문교육 · 창업<br>페이스왁싱 원데이<br>엑시드닝 원데이<br>블로그 6주 챌린지</p></li>
+<li><b>이론 + 실전 실습</b><p>왜 이런 결과가 나오는지부터</p></li>
+<li><b>창업, 메뉴 준비</b><p>가격 설정, 제품, 오픈 준비</p></li>
+<li><b>창업 후 피드백</b><p>책임제, 무제한 수강</p></li>
+</ol>
+<div class="care">
+<div><h3>수강 후에도</h3><ul class="dash"><li>배운 기술을 내 것으로 만드는 반복 연습</li><li>실전에서 막히는 부분을 해결하는 피드백</li><li>창업 후에도 이어지는 책임제 수강</li><li>부족한 부분을 채울 수 있는 무제한 수강</li></ul></div>
+<div><h3>이런 원장님께 추천합니다</h3><ul class="dash"><li>왁싱 창업을 준비하고 계신 분</li><li>기존 뷰티샵에 왁싱 종목을 추가하고 싶은 분</li><li>교육을 수료했지만 실전이 아직 두려운 분</li><li>창업 후에도 지속적인 피드백이 필요한 분</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="sec g" id="faq">
+<div class="wrap">
+<div class="ttl"><h2>FAQ</h2><p>수강 전에 가장 많이 묻는 질문입니다.</p></div>
+<div class="faq">
+<details open><summary>여기저기 배웠는데 또 결과가 똑같으면 어떡하죠?</summary><div class="a"><p>기술만 따라 하는 수업이 아닌<br>“왜 이런 결과가 나오는지” 이해하는 교육입니다.<br>비쥬왁싱은 재수강이 필요 없습니다.</p></div></details>
+<details><summary>배워서 정말 매출로 이어질까요?</summary><div class="a"><p>페이스왁싱처럼 기존 고객에게 바로 제안할 수 있는 메뉴를 더하고,<br>블로그로 고객이 검색해서 찾아오게 만들고,<br>메뉴 구성과 가격 설정까지 함께 준비합니다.</p><p>배울 수 있는 기술이 많아질수록<br>고객에게 제안할 수 있는 서비스도 많아집니다.</p></div></details>
+<details><summary>뭘 잘못하고 있는지조차 모르겠다면?</summary><div class="a"><p>초보 원장님들이 무심코 반복하기 쉬운 왁싱 실수 5가지입니다.</p><ol><li>모 방향을 확인하지 않고 왁스를 바르는 습관</li><li>피부 상태를 고려하지 않은 도포 범위</li><li>피부 지지 없이 제거하는 기술</li><li>고객이 아프다고 해도 무리하게 진행하는 행동</li><li>사용한 스파츌라를 재사용하는 습관</li></ol><p>기술은 반복할수록 정교해지지만,<br>올바른 기준 없이 반복하면 잘못된 습관이 됩니다.</p></div></details>
+<details><summary>수료하고 나서 혼자 하다 막히면요?</summary><div class="a"><p>창업 후에도 이어지는 책임제 수강과<br>부족한 부분을 채울 수 있는 무제한 수강이 있습니다.<br>실전에서 막히는 부분은 피드백으로 해결합니다.</p></div></details>
+<details><summary>가르치는 분은 지금도 직접 하세요?</summary><div class="a"><p>김포에서 비쥬왁싱을 직접 운영하며<br>클리드 뷰티 마스터리 아카데미 강사로 활동하고 있습니다.<br>실무에서 바로 적용 가능한 왁싱 테크닉과<br>고객 만족도를 높이는 디테일까지 끊임없이 배우고 있습니다.</p></div></details>
+</div>
+</div>
+</section>
+
+<section class="sec apply" id="apply">
+<div class="wrap">
+<p class="big">비쥬왁싱은<br>재수강이 필요 없습니다.</p>
+<p class="nr">배운 기술로 나만의 브랜드와 경쟁력을 만드세요.</p>
+<a class="ab" href="https://ig.me/m/bijou._.waxing">수강 상담 받기</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><span class="logo" style="font-size:13px">BIJOU <b>W</b>AXING</span>&nbsp;&nbsp;KLEAD 소속 교육강사</span><span>수강 문의 @bijou._.waxing</span><div class="biz"><span>상호 비쥬왁싱</span><span>대표자 조은아</span><span>사업자등록번호 678-66-00449</span><span>주소 경기 김포시 김포한강1로 240, 블루동 211호</span><span>연락처 0507-1421-0551</span></div></div></footer>
+
+<div class="dock" role="region" aria-label="수강 신청">
+<div class="wrap in">
+<p><b>‘왜 이런 결과가 나오는지’ 이해하는 왁싱 클래스</b>&nbsp;&nbsp;전문교육, 창업, 블로그 6주 챌린지</p>
+<a class="go2" href="https://ig.me/m/bijou._.waxing">수강 신청하기</a>
+</div>
+</div>
+</div>
+
+<script>
+{
+const links=[...document.querySelectorAll('.gnb a')];
+const secs=[...document.querySelectorAll('section[id]')].filter(x=>links.some(l=>l.getAttribute('href')==='#'+x.id));
+const mark=()=>{const y=innerHeight*.4;let cur=null;secs.forEach(x=>{if(x.getBoundingClientRect().top<=y)cur=x.id});links.forEach(l=>l.classList.toggle('cur',l.getAttribute('href')==='#'+cur));};
+addEventListener('scroll',mark,{passive:true});mark();
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');tio.unobserve(e.target);}}),{threshold:.3});
+document.querySelectorAll('.ttl,.w').forEach(t=>tio.observe(t));
+const up=el=>{let n=0;const t=setInterval(()=>{n=Math.min(300,n+6);el.textContent=n;if(n>=300)clearInterval(t)},20);};
+setTimeout(()=>up(document.getElementById('cnt2')),900);
+const words=['김포 왁싱','김포 임산부왁싱','운양동 눈썹왁싱','김포 페이스왁싱'];const ty=document.getElementById('typed');let wi=0,ci=0,del=false;
+const tick=()=>{const w=words[wi];if(!del){ci++;ty.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1600);}}else{ci--;ty.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}setTimeout(tick,del?60:140);};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ty.textContent=words[0];}else{tick();}
+const kws=[...document.querySelectorAll('.kw li')];
+const typer=(el,list,hl)=>{let i=0,c=0,d=false;const t=()=>{const w=list[i];if(!d){c++;el.textContent=w.slice(0,c);if(c===w.length){d=true;if(hl)kws.forEach((k,n)=>k.classList.toggle('hit1',n===i));return setTimeout(t,1600);}}else{c--;el.textContent=w.slice(0,c);if(c===0){d=false;i=(i+1)%list.length;}}setTimeout(t,d?60:140);};if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];}else{t();}};
+typer(document.getElementById('typed2'),['진주임산부왁싱','성동구임산부왁싱','엑시드닝','뒷목 왁싱 모낭염','용인 임산부왁싱','김포임산부초기왁싱'],true);
+const cnt=document.getElementById('cnt');let done=false;
+const co=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;let n=0;const t=setInterval(()=>{n=Math.min(300,n+8);cnt.textContent=n;if(n>=300)clearInterval(t)},24);}},{threshold:.5});
+co.observe(cnt);
+}
+</script>
+</body>
+</html>
