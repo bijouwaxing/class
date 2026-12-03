@@ -264,6 +264,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:
 html{scroll-padding-top:var(--top)}
 .hero{padding-top:var(--top)!important}
 @media(max-width:900px){.notice .lg{display:none}.notice .sm{display:inline}}
+.career{margin:72px 0 80px;padding-top:40px;border-top:1px solid var(--ink)}
+.career .ch{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.career .yr{margin:0;font-family:'Montserrat',sans-serif;font-weight:300;font-size:15px;color:var(--ink)}
+.career .yr b{font-weight:300;font-size:56px;line-height:1;color:var(--pink);margin-right:4px}
+.career .ch p:last-child{margin:0;font-size:16px;font-weight:500}
+.cgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.cg h4{margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;letter-spacing:.04em}
+.cg ul{list-style:none;margin:0;padding:0}
+.cg li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 0;font-size:14px;line-height:1.55;color:#333}
+.cg li b{font-family:'Montserrat',sans-serif;font-weight:400;font-size:12.5px;color:var(--sub);padding-top:1px}
+@media(max-width:900px){.cgs{grid-template-columns:1fr;gap:32px}.career{margin:56px 0 64px}.career .yr b{font-size:44px}}
+.cmore{position:absolute;opacity:0;pointer-events:none}
+.cg li:nth-child(n+4){display:none}
+.cmore:checked~.cgs .cg li{display:grid}
+.cmbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 0;width:200px;height:46px;border:1px solid var(--ink);font-size:14px;cursor:pointer;user-select:none}
+.cmbtn:after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+.cmbtn .c{display:none}
+.cmore:checked~.cmbtn .o{display:none}.cmore:checked~.cmbtn .c{display:inline}.cmore:checked~.cmbtn:after{transform:rotate(-135deg) translateY(-2px)}
+.cmore:focus-visible~.cmbtn{outline:2px solid var(--pink);outline-offset:2px}
 .biz{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:12px;color:var(--sub);width:100%}
 </style>
 </head>
@@ -329,6 +348,11 @@ html{scroll-padding-top:var(--top)}
 <a href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EA%B9%80%ED%8F%AC%20%EB%B9%84%EC%A5%AC%EC%99%81%EC%8B%B1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>블로그 구경하기</a>
 </div>
 </div>
+</div>
+<div class="career">
+<div class="ch"><p class="yr"><b>8</b>년</p><p>뷰티샵 및 미용 관련 경력</p></div>
+<input type="checkbox" id="cmore" class="cmore"><div class="cgs"><div class="cg"><h4>심사 · 수상</h4><ul><li><b>2026</b><span>제26회 IBAC 국제 바디아트 대회 왁싱 총괄 심사감독관장</span></li><li><b>2025</b><span>국제바디아트콘테스트 왁싱 수석심사위원장 위촉</span></li><li><b>2024</b><span>국제 바디아트콘테스트 수석 심사장</span></li><li><b>2024</b><span>국제 미용건강콘텐츠협회 국회의원 지도자상 수상</span></li><li><b>2024</b><span>국제 미용건강콘텐츠협회 플라즈마 심사위원 및 그랑프리 수상</span></li><li><b>2023</b><span>K뷰티 전문가연합회 왁싱 심사위원</span></li></ul></div><div class="cg"><h4>교육 · 협회</h4><ul><li><b>現</b><span>KLEAD 뷰티 마스터리 아카데미 왁싱 교육강사</span></li><li><b>2026</b><span>대한뷰티메디컬협회 정회원</span></li><li><b>2023</b><span>K뷰티 전문가연합회 김포 지부장</span></li><li><b>2021</b><span>K뷰티 전문가연합회 인증 교육강사</span></li><li><b></b><span>K뷰티 전문가연합회 인증교육기관</span></li><li><b></b><span>호주 헤르티지컬리지 교육인증강사</span></li><li><b></b><span>비에라 공식 인증 강사 및 교육센터</span></li></ul></div><div class="cg"><h4>이수 · 자격</h4><ul><li><b>2026</b><span>대한뷰티메디컬협회 임산부왁싱코디네이터 취득</span></li><li><b>2021</b><span>K뷰티 전문가연합회 왁싱 이수</span></li><li><b>2021</b><span>K뷰티 전문가연합회 에스테틱 이수</span></li><li><b></b><span>보건복지부 승인 임산부왁싱 수료</span></li><li><b></b><span>호주 헤르티지컬리지 교육 이수</span></li><li><b></b><span>비에라 Training Supervisor 과정 수료</span></li><li><b></b><span>비에라 Waxing master 과정 수료</span></li><li><b></b><span>에르모소 왁싱과정 수료</span></li><li><b></b><span>국가자격증 수료</span></li></ul></div></div>
+<label for="cmore" class="cmbtn"><span class="o">경력 더보기</span><span class="c">접기</span></label>
 </div>
 <div class="team">
 <figure><img src="team.jpg" alt="KLEAD 클리드 왁싱 전문 강사진"></figure>
